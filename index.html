@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StockVision | Stock Price Prediction</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">📈</div>
+
+            <div>
+                <h2>StockVision</h2>
+                <span>AI Prediction</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-title">MAIN</p>
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>🏠</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="historical">
+                <span>📊</span>
+                Historical Data
+            </button>
+
+            <button class="nav-item" data-page="prediction">
+                <span>🤖</span>
+                Prediction
+            </button>
+
+            <button class="nav-item" data-page="performance">
+                <span>📈</span>
+                Model Performance
+            </button>
+
+            <p class="nav-title">SYSTEM</p>
+
+            <button class="nav-item" data-page="settings">
+                <span>⚙️</span>
+                Settings
+            </button>
+
+            <button class="nav-item" data-page="about">
+                <span>ℹ️</span>
+                About Project
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="model-status">
+                <div class="status-dot"></div>
+
+                <div>
+                    <strong>Model Online</strong>
+                    <small>Random Forest</small>
+                </div>
+            </div>
+
+            <div class="student-badge">
+                <span>🎓</span>
+                <div>
+                    <strong>Academic Project</strong>
+                    <small>ML Stock Prediction</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN AREA ================= -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-menu" id="mobileMenu">
+                ☰
+            </div>
+
+            <div class="page-heading">
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">
+                    Overview of your stock prediction system
+                </p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="market-status">
+                    <span class="live-dot"></span>
+                    Market Data
+                </div>
+
+                <button class="icon-button" onclick="showNotification()">
+                    🔔
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">M</div>
+
+                    <div>
+                        <strong>Student</strong>
+                        <small>AI/ML Project</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= PAGE CONTENT ================= -->
+
+        <section class="content">
+
+
+            <!-- ================================================= -->
+            <!-- DASHBOARD -->
+            <!-- ================================================= -->
+
+            <div class="page active-page" id="dashboard">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <p class="eyebrow">MACHINE LEARNING DASHBOARD</p>
+
+                        <h2>
+                            Stock Market
+                            <span>Prediction System</span>
+                        </h2>
+
+                        <p>
+                            Analyze historical market data and generate
+                            machine-learning based price predictions.
+                        </p>
+                    </div>
+
+                    <div class="stock-selector">
+
+                        <label>Selected Stock</label>
+
+                        <select id="stockSelect" onchange="changeStock()">
+                            <option value="AAPL">AAPL</option>
+                            <option value="MSFT">MSFT</option>
+                            <option value="GOOGL">GOOGL</option>
+                            <option value="TSLA">TSLA</option>
+                            <option value="NVDA">NVDA</option>
+                            <option value="TCS.NS">TCS.NS</option>
+                            <option value="RELIANCE.NS">RELIANCE.NS</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- METRIC CARDS -->
+
+                <div class="metrics-grid">
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <span>Current Price</span>
+                            <div class="metric-icon blue">💰</div>
+                        </div>
+
+                        <h3 id="currentPrice">$182.63</h3>
+
+                        <span class="positive">
+                            ▲ 2.41% today
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <span>Predicted Price</span>
+                            <div class="metric-icon purple">🤖</div>
+                        </div>
+
+                        <h3 id="predictedPrice">$187.42</h3>
+
+                        <span class="positive">
+                            ▲ 2.62% expected
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <span>Model Accuracy</span>
+                            <div class="metric-icon green">🎯</div>
+                        </div>
+
+                        <h3>92.4%</h3>
+
+                        <span class="neutral">
+                            Random Forest
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <span>RMSE</span>
+                            <div class="metric-icon orange">📐</div>
+                        </div>
+
+                        <h3>$4.28</h3>
+
+                        <span class="neutral">
+                            Test dataset
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHART SECTION -->
+
+                <div class="dashboard-grid">
+
+                    <div class="panel large-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Price Prediction</h3>
+                                <p>Actual vs predicted closing price</p>
+                            </div>
+
+                            <select id="chartRange" onchange="updateChart()">
+                                <option value="7">7 Days</option>
+                                <option value="14">14 Days</option>
+                                <option value="30" selected>30 Days</option>
+                            </select>
+
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="predictionChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <!-- PREDICTION SUMMARY -->
+
+                    <div class="panel prediction-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Prediction Signal</h3>
+                                <p>Model generated signal</p>
+                            </div>
+                        </div>
+
+                        <div class="signal-circle">
+
+                            <div>
+                                <span>BUY</span>
+                                <small>Signal</small>
+                            </div>
+
+                        </div>
+
+                        <div class="signal-details">
+
+                            <div>
+                                <span>Confidence</span>
+                                <strong>87%</strong>
+                            </div>
+
+                            <div>
+                                <span>Expected Move</span>
+                                <strong class="positive">+2.62%</strong>
+                            </div>
+
+                            <div>
+                                <span>Time Horizon</span>
+                                <strong>Next Day</strong>
+                            </div>
+
+                        </div>
+
+                        <button class="primary-button" onclick="openPage('prediction')">
+                            View Prediction →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOWER SECTION -->
+
+                <div class="dashboard-grid bottom-grid">
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Market Indicators</h3>
+                                <p>Latest calculated features</p>
+                            </div>
+                        </div>
+
+                        <div class="indicator-list">
+
+                            <div class="indicator">
+                                <span>Moving Average 7D</span>
+                                <strong>$179.42</strong>
+                            </div>
+
+                            <div class="indicator">
+                                <span>Moving Average 21D</span>
+                                <strong>$175.81</strong>
+                            </div>
+
+                            <div class="indicator">
+                                <span>Daily Return</span>
+                                <strong class="positive">+2.41%</strong>
+                            </div>
+
+                            <div class="indicator">
+                                <span>Volume Change</span>
+                                <strong class="negative">-4.12%</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>ML Workflow</h3>
+                                <p>How this system works</p>
+                            </div>
+                        </div>
+
+                        <div class="workflow">
+
+                            <div class="workflow-step">
+                                <span>01</span>
+                                <strong>Data</strong>
+                            </div>
+
+                            <div class="workflow-line"></div>
+
+                            <div class="workflow-step">
+                                <span>02</span>
+                                <strong>Process</strong>
+                            </div>
+
+                            <div class="workflow-line"></div>
+
+                            <div class="workflow-step">
+                                <span>03</span>
+                                <strong>Train</strong>
+                            </div>
+
+                            <div class="workflow-line"></div>
+
+                            <div class="workflow-step">
+                                <span>04</span>
+                                <strong>Predict</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- HISTORICAL DATA -->
+            <!-- ================================================= -->
+
+            <div class="page" id="historical">
+
+                <div class="page-intro">
+
+                    <p class="eyebrow">MARKET DATA</p>
+
+                    <h2>Historical Data</h2>
+
+                    <p>
+                        Explore historical OHLCV data used by the prediction system.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Price History</h3>
+                            <p>Open, High, Low and Closing prices</p>
+                        </div>
+
+                        <button class="secondary-button">
+                            ⬇ Export CSV
+                        </button>
+
+                    </div>
+
+                    <div class="chart-container large-chart">
+                        <canvas id="historicalChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>OHLCV Records</h3>
+                            <p>Recent market records</p>
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Open</th>
+                                    <th>High</th>
+                                    <th>Low</th>
+                                    <th>Close</th>
+                                    <th>Volume</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="stockTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- PREDICTION -->
+            <!-- ================================================= -->
+
+            <div class="page" id="prediction">
+
+                <div class="page-intro">
+
+                    <p class="eyebrow">ARTIFICIAL INTELLIGENCE</p>
+
+                    <h2>Price Prediction</h2>
+
+                    <p>
+                        Generate and understand the next-day stock price estimate.
+                    </p>
+
+                </div>
+
+
+                <div class="prediction-layout">
+
+                    <div class="panel prediction-main">
+
+                        <div class="prediction-stock">
+
+                            <div class="stock-symbol">
+                                AAPL
+                            </div>
+
+                            <div>
+                                <h3>Apple Inc.</h3>
+                                <span>NASDAQ • Technology</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="prediction-result">
+
+                            <span>Predicted Next-Day Price</span>
+
+                            <h1 id="bigPrediction">
+                                $187.42
+                            </h1>
+
+                            <div class="prediction-change positive">
+                                ▲ +2.62%
+                            </div>
+
+                        </div>
+
+
+                        <div class="prediction-meter">
+
+                            <div class="meter-label">
+                                <span>Prediction Confidence</span>
+                                <strong>87%</strong>
+                            </div>
+
+                            <div class="meter">
+                                <div class="meter-fill"></div>
+                            </div>
+
+                        </div>
+
+
+                        <button class="primary-button full-button" onclick="generatePrediction()">
+                            🔮 Generate New Prediction
+                        </button>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Features Used</h3>
+                                <p>Input variables for the model</p>
+                            </div>
+
+                        </div>
+
+                        <div class="feature-list">
+
+                            <div class="feature">
+                                <span>Closing Price</span>
+                                <strong>$182.63</strong>
+                            </div>
+
+                            <div class="feature">
+                                <span>7-Day MA</span>
+                                <strong>$179.42</strong>
+                            </div>
+
+                            <div class="feature">
+                                <span>21-Day MA</span>
+                                <strong>$175.81</strong>
+                            </div>
+
+                            <div class="feature">
+                                <span>Daily Return</span>
+                                <strong>+2.41%</strong>
+                            </div>
+
+                            <div class="feature">
+                                <span>Volume Change</span>
+                                <strong>-4.12%</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel explanation-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>How Prediction Works</h3>
+                            <p>Machine learning pipeline</p>
+                        </div>
+                    </div>
+
+                    <div class="prediction-flow">
+
+                        <div class="flow-box">
+                            <span>📥</span>
+                            <strong>Historical Data</strong>
+                            <small>OHLCV</small>
+                        </div>
+
+                        <span class="arrow">→</span>
+
+                        <div class="flow-box">
+                            <span>🧹</span>
+                            <strong>Preprocessing</strong>
+                            <small>Clean Data</small>
+                        </div>
+
+                        <span class="arrow">→</span>
+
+                        <div class="flow-box">
+                            <span>⚙️</span>
+                            <strong>Features</strong>
+                            <small>MA / Returns</small>
+                        </div>
+
+                        <span class="arrow">→</span>
+
+                        <div class="flow-box">
+                            <span>🧠</span>
+                            <strong>Random Forest</strong>
+                            <small>ML Model</small>
+                        </div>
+
+                        <span class="arrow">→</span>
+
+                        <div class="flow-box">
+                            <span>🎯</span>
+                            <strong>Prediction</strong>
+                            <small>Next Price</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- MODEL PERFORMANCE -->
+            <!-- ================================================= -->
+
+            <div class="page" id="performance">
+
+                <div class="page-intro">
+
+                    <p class="eyebrow">MODEL ANALYSIS</p>
+
+                    <h2>Model Performance</h2>
+
+                    <p>
+                        Evaluate how accurately the machine learning model predicts stock prices.
+                    </p>
+
+                </div>
+
+
+                <div class="metrics-grid">
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <span>MAE</span>
+                            <div class="metric-icon blue">📏</div>
+                        </div>
+
+                        <h3>3.21</h3>
+
+                        <span class="neutral">
+                            Mean Absolute Error
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <span>MSE</span>
+                            <div class="metric-icon purple">📊</div>
+                        </div>
+
+                        <h3>18.32</h3>
+
+                        <span class="neutral">
+                            Mean Squared Error
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <span>RMSE</span>
+                            <div class="metric-icon orange">📐</div>
+                        </div>
+
+                        <h3>4.28</h3>
+
+                        <span class="neutral">
+                            Root Mean Squared Error
+                        </span>
+
+                    </div>
+
+
+                    <div class="metric-card">
+
+                        <div class="metric-top">
+                            <span>Model</span>
+                            <div class="metric-icon green">🧠</div>
+                        </div>
+
+                        <h3>RF</h3>
+
+                        <span class="neutral">
+                            Random Forest
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="panel large-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h3>Actual vs Predicted</h3>
+                                <p>Test dataset performance</p>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Metric Guide</h3>
+                                <p>Understanding evaluation</p>
+                            </div>
+                        </div>
+
+                        <div class="metric-guide">
+
+                            <div>
+                                <strong>MAE</strong>
+                                <p>
+                                    Average absolute prediction error.
+                                </p>
+                            </div>
+
+                            <div>
+                                <strong>MSE</strong>
+                                <p>
+                                    Penalizes larger prediction errors.
+                                </p>
+                            </div>
+
+                            <div>
+                                <strong>RMSE</strong>
+                                <p>
+                                    Error in the same unit as stock price.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- SETTINGS -->
+            <!-- ================================================= -->
+
+            <div class="page" id="settings">
+
+                <div class="page-intro">
+
+                    <p class="eyebrow">CONFIGURATION</p>
+
+                    <h2>Settings</h2>
+
+                    <p>
+                        Configure your stock prediction prototype.
+                    </p>
+
+                </div>
+
+
+                <div class="settings-grid">
+
+                    <div class="panel">
+
+                        <h3>Prediction Settings</h3>
+
+                        <div class="form-group">
+
+                            <label>Default Stock</label>
+
+                            <input
+                                type="text"
+                                value="AAPL"
+                                placeholder="Enter ticker"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Prediction Horizon</label>
+
+                            <select>
+                                <option>Next Trading Day</option>
+                                <option>Next 5 Days</option>
+                                <option>Next 30 Days</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>Test Data Percentage</label>
+
+                            <input
+                                type="range"
+                                min="10"
+                                max="40"
+                                value="20"
+                            >
+
+                        </div>
+
+                        <button class="primary-button">
+                            Save Settings
+                        </button>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <h3>Model Configuration</h3>
+
+                        <div class="setting-row">
+                            <span>Algorithm</span>
+                            <strong>Random Forest</strong>
+                        </div>
+
+                        <div class="setting-row">
+                            <span>Estimators</span>
+                            <strong>250</strong>
+                        </div>
+
+                        <div class="setting-row">
+                            <span>Random State</span>
+                            <strong>42</strong>
+                        </div>
+
+                        <div class="setting-row">
+                            <span>Data Frequency</span>
+                            <strong>Daily</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ABOUT -->
+            <!-- ================================================= -->
+
+            <div class="page" id="about">
+
+                <div class="page-intro">
+
+                    <p class="eyebrow">PROJECT INFORMATION</p>
+
+                    <h2>About the Project</h2>
+
+                    <p>
+                        Understanding the Stock Price Prediction System.
+                    </p>
+
+                </div>
+
+
+                <div class="about-card">
+
+                    <div class="about-icon">
+                        📈
+                    </div>
+
+                    <h2>Stock Price Prediction System</h2>
+
+                    <p>
+                        This project demonstrates how historical stock-market
+                        data can be processed and used with machine learning
+                        techniques to estimate future stock prices.
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+
+                        <h3>Technology Stack</h3>
+
+                        <div class="tech-list">
+
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>NumPy</span>
+                            <span>Scikit-learn</span>
+                            <span>TensorFlow / Keras</span>
+                            <span>Matplotlib</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <h3>Project Objective</h3>
+
+                        <p class="paragraph">
+                            The objective is to understand the complete
+                            machine-learning workflow for financial
+                            time-series prediction.
+                        </p>
+
+                        <p class="paragraph">
+                            The system is designed for educational and
+                            analytical purposes.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="warning-box">
+
+                    <strong>⚠️ Important Disclaimer</strong>
+
+                    <p>
+                        Stock predictions are estimates and are not guaranteed.
+                        Real market prices can be influenced by news,
+                        company performance, economic conditions and other
+                        external events.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <span>
+                © 2026 StockVision
+            </span>
+
+            <span>
+                Educational ML Project • Stock Price Prediction
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
